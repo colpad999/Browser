@@ -15,3 +15,16 @@ lto = "thin"
 codegen-units = 1
 strip = true
 panic = "abort"
+
+[features]
+default = []
+cef-runtime = ["dep:cef"]
+
+[[bin]]
+name = "rust-browser-cef"
+path = "src/bin/rust-browser-cef.rs"
+required-features = ["cef-runtime"]
+
+[dependencies.cef]
+version = "158.1.1"
+optional = true
