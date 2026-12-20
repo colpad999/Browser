@@ -28,9 +28,14 @@ bash scripts/install-linux-deps.sh
 cargo build --features cef-runtime --bin rust-browser-cef
 ```
 
-Run it with a URL after configuring `CEF_PATH` and `LD_LIBRARY_PATH` to point at the extracted CEF distribution (the directory containing `libcef.so`):
+First export the matching CEF runtime with the official cef-rs utility (the runtime archive is large):
 
 ```bash
+git clone --depth 1 https://github.com/tauri-apps/cef-rs.git /tmp/cef-rs
+cd /tmp/cef-rs
+cargo run -p export-cef-dir -- --force "$HOME/.local/share/cef"
+
+cd ~/Browser
 export CEF_PATH="$HOME/.local/share/cef"
 export LD_LIBRARY_PATH="$CEF_PATH:$LD_LIBRARY_PATH"
 cargo run --features cef-runtime --bin rust-browser-cef -- --url=https://example.com
