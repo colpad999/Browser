@@ -12,10 +12,11 @@ downloading or loading Chromium.
 
 ## Still missing
 
-This repository does not yet ship a CEF browser window, a CEF subprocess, or a
-registered CEF resource request handler. The adapter is not yet called by
-Chromium and therefore does not block live page traffic. There is also no
-graphical browser UI yet.
+The repository now contains an experimental CEF bootstrap and a basic Chromium
+content window. It does not yet contain an address bar, tab strip, navigation
+toolbar, or a registered CEF resource request handler. The request-policy
+adapter is not yet called by Chromium and therefore does not block live page
+traffic.
 
 ## Integration constraints
 
@@ -35,9 +36,15 @@ Run:
     bash scripts/install-linux-deps.sh
 
 CEF binaries are large and version-coupled to the Rust bindings. They are not
-vendored into this repository. The next milestone must pin a cef-rs release,
-package its runtime and helper process, register the request handler, and
-create the native window.
+vendored into this repository. The project pins the optional Rust binding to
+cef 158.1.1. Use the matching cef-rs release tooling to export a shared runtime
+directory, then set CEF_PATH and LD_LIBRARY_PATH. The official cef-rs README
+documents this workflow:
+https://github.com/tauri-apps/cef-rs
+
+The next milestone is to add browser chrome (address bar and navigation),
+register the resource request handler, and package the CEF helper and sandbox
+correctly.
 
 ## Validation
 
@@ -58,9 +65,19 @@ Build:
 
     cargo build --features cef-runtime --bin rust-browser-cef
 
-Run after setting `CEF_PATH` and `LD_LIBRARY_PATH` to the extracted CEF
-distribution:
+First export the matching CEF runtime using the official cef-rs workspace
+tooling (the archive is large and may require around a gigabyte of temporary
+disk space):
 
+    git clone --depth 1 https://github.com/tauri-apps/cef-rs.git /tmp/cef-rs
+    cd /tmp/cef-rs
+    cargo run -p export-cef-dir -- --force "$HOME/.local/share/cef"
+
+Then run the browser from this repository:
+
+    cd ~/Browser
+    export CEF_PATH="$HOME/.local/share/cef"
+    export LD_LIBRARY_PATH="$CEF_PATH:$LD_LIBRARY_PATH"
     cargo run --features cef-runtime --bin rust-browser-cef -- --url=https://example.com
 
 This is an experimental runtime/window milestone, not a finished browser:
