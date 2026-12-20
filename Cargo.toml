@@ -1,0 +1,17 @@
+[package]
+name = "rust-browser"
+version = "0.1.0"
+edition = "2021"
+description = "A privacy-focused Linux browser foundation written in Rust"
+license = "MPL-2.0"
+
+[dependencies]
+adblock = "0.13.10"
+thiserror = "2"
+url = "2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
