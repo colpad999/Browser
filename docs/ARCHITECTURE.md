@@ -25,3 +25,8 @@ CEF is multi-process and thread-sensitive. Do not call CEF APIs from arbitrary R
 ## Current status
 
 This is a Rust core scaffold and adblock CLI test harness, not yet a graphical browser. CEF binaries, callbacks, window management, filter-list updater, cosmetic injection and persistent browser data remain future milestones.
+
+
+## Request policy adapter
+
+`src/cef/mod.rs` provides resource-type mapping and a testable `RequestGate` that returns Cancel or Continue using the adblock engine. This is the policy layer only; a real CEF `ResourceRequestHandler`, CEF runtime bootstrap, subprocess, and desktop window are not yet wired. See `docs/CEF_INTEGRATION.md`.
