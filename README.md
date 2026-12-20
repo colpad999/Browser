@@ -30,4 +30,4 @@ The `check` command uses a small local test filter file at `filters/default.txt`
 - [ ] Filter-list downloader, validation and atomic updates
 - [ ] Cookie controls, history, bookmarks and settings UI
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+A testable CEF request-policy adapter now lives in `src/cef/mod.rs`. It is not yet registered with Chromium, so it does not intercept live browser traffic. See [`docs/CEF_INTEGRATION.md`](docs/CEF_INTEGRATION.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
