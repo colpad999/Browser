@@ -69,7 +69,7 @@ First export the matching CEF runtime using the official cef-rs workspace
 tooling (the archive is large and may require around a gigabyte of temporary
 disk space):
 
-    git clone --depth 1 https://github.com/tauri-apps/cef-rs.git /tmp/cef-rs
+    git clone --depth 1 --branch cef-v158.1.1+158.0.7 https://github.com/tauri-apps/cef-rs.git /tmp/cef-rs
     cd /tmp/cef-rs
     cargo run -p export-cef-dir -- --force "$HOME/.local/share/cef"
 
