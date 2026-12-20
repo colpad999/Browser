@@ -1,0 +1,3 @@
+! Rust Browser local starter rules (small test set; not a production filter list)
+||ads.example^
+||tracker.example^
