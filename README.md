@@ -19,13 +19,33 @@ cargo run -- check https://ads.example/banner.js https://news.example/
 
 The `check` command uses a small local test filter file at `filters/default.txt`. It is not a full EasyList/EasyPrivacy subscription and does not intercept traffic from other applications.
 
+## Experimental CEF window (Linux)
+
+The CEF executable is feature-gated because the first build downloads a large Chromium Embedded Framework distribution. Install Linux dependencies first, then build:
+
+```bash
+bash scripts/install-linux-deps.sh
+cargo build --features cef-runtime --bin rust-browser-cef
+```
+
+Run it with a URL after configuring `CEF_PATH` and `LD_LIBRARY_PATH` to point at the extracted CEF distribution (the directory containing `libcef.so`):
+
+```bash
+export CEF_PATH="$HOME/.local/share/cef"
+export LD_LIBRARY_PATH="$CEF_PATH:$LD_LIBRARY_PATH"
+cargo run --features cef-runtime --bin rust-browser-cef -- --url=https://example.com
+```
+
+The current CEF window displays Chromium content only. It does not yet have an address bar, tabs, or a live adblock callback. The development executable currently disables the CEF sandbox; do not treat it as a production-ready browser. See `docs/CEF_INTEGRATION.md`.
+
 ## Roadmap
 
 - [x] Rust workspace and module boundaries
 - [x] Adblock engine wrapper using Brave's `adblock-rust`
 - [x] Basic allow/block tests
-- [ ] CEF runtime initialization and Linux window
-- [ ] CEF network request interception
+- [x] Experimental CEF runtime initialization and Chromium content window (feature-gated; not yet validated on the maintainer's machine)
+- [ ] CEF network request interception (policy adapter exists, callback registration pending)
+- [ ] Browser toolbar/address bar and navigation controls
 - [ ] Cosmetic filtering and scriptlet/resource support
 - [ ] Filter-list downloader, validation and atomic updates
 - [ ] Cookie controls, history, bookmarks and settings UI
