@@ -45,3 +45,28 @@ create the native window.
     cargo run -- status
 
 These commands validate the Rust core only, not a CEF runtime.
+
+## Experimental CEF window milestone
+
+An optional `cef-runtime` Cargo feature and `rust-browser-cef` binary now
+bootstrap the CEF browser process, route CEF subprocess invocations through
+`execute_process`, initialize CEF, create a Views-based browser window, and
+shut CEF down after the message loop exits. The binary accepts a `--url=`
+switch and defaults to `https://example.com/`.
+
+Build:
+
+    cargo build --features cef-runtime --bin rust-browser-cef
+
+Run after setting `CEF_PATH` and `LD_LIBRARY_PATH` to the extracted CEF
+distribution:
+
+    cargo run --features cef-runtime --bin rust-browser-cef -- --url=https://example.com
+
+This is an experimental runtime/window milestone, not a finished browser:
+there is no address bar, tab strip, navigation toolbar, or registered
+`ResourceRequestHandler` yet. The current development bootstrap sets
+`no_sandbox = 1`; production packaging must enable and correctly install the
+CEF sandbox helper before being considered safe for general use. The CEF
+distribution is large and the first feature build can take substantial time
+and disk space.
