@@ -1,4 +1,5 @@
 mod blocker;
+mod cef;
 mod browser;
 mod platform;
 mod privacy;
